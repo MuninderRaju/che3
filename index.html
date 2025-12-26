@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TET Chemistry Mock Test - Part 3</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #f1f8e9; padding: 20px; line-height: 1.6; }
+        .container { max-width: 900px; margin: 0 auto; background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden; }
+        .header { background: linear-gradient(135deg, #2e7d32, #689f38); color: white; padding: 25px; text-align: center; }
+        .timer-bar { background: #dcedc8; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #c5e1a5; position: sticky; top: 0; z-index: 100; }
+        .quiz-body { padding: 25px; }
+        .question-card { margin-bottom: 30px; padding: 20px; border: 1px solid #eee; border-radius: 10px; background: #fff; border-left: 5px solid #2e7d32; }
+        .question-text { font-size: 1.1rem; font-weight: 600; margin-bottom: 15px; color: #333; }
+        .option-item label { display: block; padding: 12px; border: 1px solid #ddd; border-radius: 8px; cursor: pointer; transition: 0.3s; margin-bottom: 10px; }
+        .option-item label:hover { background: #f1f8e9; border-color: #2e7d32; }
+        #submit-btn { width: 100%; padding: 15px; background: #2e7d32; color: white; border: none; border-radius: 8px; font-size: 1.2rem; cursor: pointer; font-weight: bold; }
+        #result-section { display: none; padding: 30px; text-align: center; }
+        .score-circle { width: 150px; height: 150px; border-radius: 50%; background: #2e7d32; color: white; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; margin: 20px auto; font-weight: bold; }
+        .review-card { padding: 20px; margin-bottom: 20px; border-radius: 10px; text-align: left; border: 1px solid #ddd; }
+        .correct-card { border-left: 5px solid #28a745; background: #f4fff6; }
+        .wrong-card { border-left: 5px solid #dc3545; background: #fff5f5; }
+        .footer { background: #333; color: white; padding: 25px; text-align: center; font-size: 0.9rem; border-top: 4px solid #2e7d32; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>TET Chemistry Paper-2: Part 3</h1>
+        <p>Periodic Table (మూలకాల వర్గీకరణ) - Bilingual Test</p>
+    </div>
+
+    <div class="timer-bar">
+        <div id="timer" style="font-weight: bold; color: #2e7d32; font-size: 1.2rem;">Time Left: 30:00</div>
+        <div id="q-counter">Questions: 30</div>
+    </div>
+
+    <div class="quiz-body" id="quiz-area">
+        <form id="quizForm">
+            <div id="questions-container"></div>
+            <button type="button" id="submit-btn" onclick="submitQuiz()">Submit Results / ఫలితాలు సమర్పించండి</button>
+        </form>
+    </div>
+
+    <div id="result-section">
+        <h2>Test Results / ఫలితాలు</h2>
+        <div class="score-circle" id="score-val">0%</div>
+        <p id="marks-summary" style="margin-bottom: 20px; font-size: 1.2rem;"></p>
+        <div id="review-container"></div>
+        <button onclick="location.reload()" style="padding: 10px 20px; cursor:pointer; background:#333; color:white; border:none; border-radius:5px;">Restart Test / మళ్ళీ వ్రాయండి</button>
+    </div>
+
+    <div class="footer">
+        <p style="font-size: 1.1rem; font-weight: bold; margin-bottom: 5px;">A MUNINDER RAJU</p>
+        <p>HM CHINCHOLI B, NIRMAL DIST</p>
+        <p>Email: muninderadluri@gmail.com</p>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        { q: "1. Who proposed the 'Law of Triads'? | 'త్రిక సిద్ధాంతాన్ని' ప్రతిపాదించింది ఎవరు?", options: ["Newlands | న్యూలాండ్స్", "Dobereiner | డోబరీనర్", "Mendeleev | మెండలీవ్", "Moseley | మోస్లే"], correct: 1 },
+        { q: "2. The 'Law of Octaves' was proposed by: | 'అష్టక సిద్ధాంతాన్ని' ప్రతిపాదించిన శాస్త్రవేత్త:", options: ["Dobereiner | డోబరీనర్", "Newlands | న్యూలాండ్స్", "Lothar Meyer | లోథర్ మేయర్", "Mendeleev | మెండలీవ్"], correct: 1 },
+        { q: "3. Mendeleev periodic table is based on: | మెండలీవ్ ఆవర్తన పట్టిక దేనిపై ఆధారపడి ఉంటుంది?", options: ["Atomic number | పరమాణు సంఖ్య", "Atomic mass | పరమాణు ద్రవ్యరాశి", "Valency | వేలెన్సీ", "Atomic volume | పరమాణు ఘనపరిమాణం"], correct: 1 },
+        { q: "4. The Modern Periodic Law was given by: | ఆధునిక ఆవర్తన నియమాన్ని ప్రతిపాదించింది ఎవరు?", options: ["Mendeleev | మెండలీవ్", "Henry Moseley | హెన్రీ మోస్లే", "Newlands | న్యూలాండ్స్", "Bohr | బోర్"], correct: 1 },
+        { q: "5. How many groups and periods are in the Modern Periodic Table? | ఆధునిక ఆవర్తన పట్టికలో ఎన్ని గ్రూపులు మరియు పీరియడ్లు ఉన్నాయి?", options: ["7 Groups, 18 Periods | 7 గ్రూపులు, 18 పీరియడ్లు", "18 Groups, 7 Periods | 18 గ్రూపులు, 7 పీరియడ్లు", "8 Groups, 7 Periods | 8 గ్రూపులు, 7 పీరియడ్లు", "18 Groups, 8 Periods | 18 గ్రూపులు, 8 పీరియడ్లు"], correct: 1 },
+        { q: "6. Vertical columns in the periodic table are called: | ఆవర్తన పట్టికలోని నిలువు వరుసలను ఏమంటారు?", options: ["Periods | పీరియడ్లు", "Groups | గ్రూపులు", "Families | కుటుంబాలు", "Series | శ్రేణులు"], correct: 1 },
+        { q: "7. Horizontal rows in the periodic table are called: | ఆవర్తన పట్టికలోని అడ్డు వరుసలను ఏమంటారు?", options: ["Groups | గ్రూపులు", "Periods | పీరియడ్లు", "Rows | వరుసలు", "Levels | స్థాయిలు"], correct: 1 },
+        { q: "8. Group 1 elements are known as: | 1వ గ్రూపు మూలకాలను ఏమని పిలుస్తారు?", options: ["Alkaline Earth Metals | క్షార మృత్తిక లోహాలు", "Alkali Metals | క్షార లోహాలు", "Halogens | హాలోజన్లు", "Noble Gases | ఉత్కృష్ట వాయువులు"], correct: 1 },
+        { q: "9. Group 17 elements are known as: | 17వ గ్రూపు మూలకాలను ఏమంటారు?", options: ["Chalcogens | చాల్కోజన్లు", "Halogens | హాలోజన్లు", "Noble Gases | ఉత్కృష్ట వాయువులు", "Alkali Metals | క్షార లోహాలు"], correct: 1 },
+        { q: "10. Which element is placed in the first period and first group? | మొదటి పీరియడ్ మరియు మొదటి గ్రూపులో ఉన్న మూలకం ఏది?", options: ["Helium | హీలియం", "Lithium | లిథియం", "Hydrogen | హైడ్రోజన్", "Sodium | సోడియం"], correct: 2 },
+        { q: "11. The elements in Group 18 are called: | 18వ గ్రూపు మూలకాలను ఏమని పిలుస్తారు?", options: ["Active metals | చురుకైన లోహాలు", "Noble Gases | ఉత్కృష్ట వాయువులు", "Transition elements | పరివర్తన మూలకాలు", "Metalloids | అర్ధలోహాలు"], correct: 1 },
+        { q: "12. What happens to atomic size as we move from left to right in a period? | పీరియడ్ లో ఎడమ నుండి కుడికి వెళ్లే కొద్దీ పరమాణు పరిమాణం ఏమవుతుంది?", options: ["Increases | పెరుగుతుంది", "Decreases | తగ్గుతుంది", "Remains same | మారదు", "First increases then decreases | మొదట పెరిగి తర్వాత తగ్గుతుంది"], correct: 1 },
+        { q: "13. In a group, as we move from top to bottom, metallic character: | గ్రూపులో పై నుండి క్రిందికి వెళ్లే కొద్దీ లోహ స్వభావం:", options: ["Decreases | తగ్గుతుంది", "Increases | పెరుగుతుంది", "Remains same | మారదు", "None | ఏదీ కాదు"], correct: 1 },
+        { q: "14. Elements with properties of both metals and non-metals are: | లోహ మరియు అలోహ ధర్మాలు రెండూ కలిగిన మూలకాలు ఏవి?", options: ["Noble gases | ఉత్కృష్ట వాయువులు", "Metalloids | అర్ధలోహాలు", "Alkali metals | క్షార లోహాలు", "Halogens | హాలోజన్లు"], correct: 1 },
+        { q: "15. The most electronegative element is: | అత్యధిక ఋణవిద్యుదాత్మకత గల మూలకం ఏది?", options: ["Oxygen | ఆక్సిజన్", "Chlorine | క్లోరిన్", "Fluorine | ఫ్లోరిన్", "Nitrogen | నైట్రోజన్"], correct: 2 },
+        { q: "16. Lanthanides and Actinides are placed in which block? | లాంతనైడ్లు మరియు ఆక్టినైడ్లు ఏ బ్లాకుకు చెందినవి?", options: ["s-block | s-బ్లాక్", "p-block | p-బ్లాక్", "d-block | d-బ్లాక్", "f-block | f-బ్లాక్"], correct: 3 },
+        { q: "17. Transition elements belong to which block? | పరివర్తన మూలకాలు ఏ బ్లాకుకు చెందినవి?", options: ["s-block | s-బ్లాక్", "p-block | p-బ్లాక్", "d-block | d-బ్లాక్", "f-block | f-బ్లాక్"], correct: 2 },
+        { q: "18. Valency of elements in Group 2 is: | 2వ గ్రూపు మూలకాల వేలెన్సీ ఎంత?", options: ["1 | 1", "2 | 2", "3 | 3", "0 | 0"], correct: 1 },
+        { q: "19. Which period is the shortest in the periodic table? | ఆవర్తన పట్టికలో అత్యంత చిన్న పీరియడ్ ఏది?", options: ["Period 1 | 1వ పీరియడ్", "Period 2 | 2వ పీరియడ్", "Period 7 | 7వ పీరియడ్", "Period 4 | 4వ పీరియడ్"], correct: 0 },
+        { q: "20. Mendeleev predicted the existence of which element as 'Eka-Aluminium'? | మెండలీవ్ 'ఎకా-అల్యూమినియం' గా దేనిని ఊహించారు?", options: ["Scandium | స్కాండియం", "Gallium | గాలియం", "Germanium | జెర్మేనియం", "Silicon | సిలికాన్"], correct: 1 },
+        { q: "21. Electronegativity across a period from left to right: | పీరియడ్ లో ఎడమ నుండి కుడికి వెళ్లే కొద్దీ ఋణవిద్యుదాత్మకత:", options: ["Increases | పెరుగుతుంది", "Decreases | తగ్గుతుంది", "Remains same | మారదు", "None | ఏదీ కాదు"], correct: 0 },
+        { q: "22. The valence electrons in Group 14 elements are: | 14వ గ్రూపు మూలకాల బాహ్య కక్ష్య ఎలక్ట్రాన్ల సంఖ్య ఎంత?", options: ["2 | 2", "3 | 3", "4 | 4", "14 | 14"], correct: 2 },
+        { q: "23. Non-metals are generally located on the ____ side of the periodic table. | అలోహాలు సాధారణంగా ఆవర్తన పట్టికలో ఏ వైపు ఉంటాయి?", options: ["Left | ఎడమ", "Right | కుడి", "Bottom | అడుగున", "Top | పైన"], correct: 1 },
+        { q: "24. What is common for elements in the same group? | ఒకే గ్రూపులోని మూలకాలకు ఏది సమానంగా ఉంటుంది?", options: ["Number of shells | కక్ష్యల సంఖ్య", "Number of valence electrons | వేలెన్సీ ఎలక్ట్రాన్ల సంఖ్య", "Atomic mass | పరమాణు ద్రవ్యరాశి", "Atomic size | పరమాణు పరిమాణం"], correct: 1 },
+        { q: "25. The second period contains how many elements? | రెండవ పీరియడ్ లో ఎన్ని మూలకాలు ఉన్నాయి?", options: ["2 | 2", "8 | 8", "18 | 18", "32 | 32"], correct: 1 },
+        { q: "26. Which element has zero valency? | ఏ మూలకం సున్నా వేలెన్సీని కలిగి ఉంటుంది?", options: ["Sodium | సోడియం", "Chlorine | క్లోరిన్", "Neon | నియాన్", "Magnesium | మెగ్నీషియం"], correct: 2 },
+        { q: "27. Ionization energy ____ as we move down a group. | గ్రూపులో పై నుండి క్రిందికి వెళ్లే కొద్దీ అయనీకరణ శక్తి ఏమవుతుంది?", options: ["Increases | పెరుగుతుంది", "Decreases | తగ్గుతుంది", "Remains constant | స్థిరంగా ఉంటుంది", "None | ఏదీ కాదు"], correct: 1 },
+        { q: "28. Coinage metals (Cu, Ag, Au) belong to: | నాణేల లోహాలు (రాగి, వెండి, బంగారం) ఏ బ్లాకుకు చెందినవి?", options: ["s-block | s-బ్లాక్", "d-block | d-బ్లాక్", "p-block | p-బ్లాక్", "f-block | f-బ్లాక్"], correct: 1 },
+        { q: "29. The position of which element was not clear in Mendeleev's table? | మెండలీవ్ పట్టికలో ఏ మూలకం యొక్క స్థానం సరిగ్గా లేదు?", options: ["Oxygen | ఆక్సిజన్", "Iron | ఇనుము", "Hydrogen | హైడ్రోజన్", "Helium | హీలియం"], correct: 2 },
+        { q: "30. Eka-Silicon predicted by Mendeleev is now known as: | మెండలీవ్ ఊహించిన 'ఎకా-సిలికాన్' ఇప్పుడు ఏ పేరుతో పిలువబడుతోంది?", options: ["Gallium | గాలియం", "Germanium | జెర్మేనియం", "Titanium | టైటానియం", "Boron | బోరాన్"], correct: 1 }
+    ];
+
+    function renderQuestions() {
+        const container = document.getElementById('questions-container');
+        questions.forEach((q, index) => {
+            let optionsHtml = q.options.map((opt, i) => `
+                <div class="option-item">
+                    <label><input type="radio" name="q${index}" value="${i}"> ${opt}</label>
+                </div>
+            `).join('');
+            container.innerHTML += `<div class="question-card"><div class="question-text">${q.q}</div>${optionsHtml}</div>`;
+        });
+    }
+
+    function submitQuiz() {
+        let score = 0;
+        let reviewHtml = "";
+        questions.forEach((q, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            const userAns = selected ? parseInt(selected.value) : -1;
+            const isCorrect = userAns === q.correct;
+            if (isCorrect) score++;
+            reviewHtml += `<div class="review-card ${isCorrect ? 'correct-card' : 'wrong-card'}">
+                <p><strong>Question ${index + 1}:</strong> ${q.q}</p>
+                <p>Your Answer: ${userAns === -1 ? 'Not Answered' : q.options[userAns]}</p>
+                ${!isCorrect ? `<p style="color:green; font-weight:bold;">Correct Answer: ${q.options[q.correct]}</p>` : ''}
+            </div>`;
+        });
+        document.getElementById('quiz-area').style.display = 'none';
+        document.getElementById('result-section').style.display = 'block';
+        document.getElementById('score-val').innerText = `${((score/30)*100).toFixed(1)}%`;
+        document.getElementById('marks-summary').innerText = `You scored ${score} out of 30. / మీరు 30 కి ${score} మార్కులు సాధించారు.`;
+        document.getElementById('review-container').innerHTML = reviewHtml;
+        window.scrollTo(0,0);
+    }
+    window.onload = renderQuestions;
+</script>
+</body>
+</html>
